@@ -191,6 +191,39 @@ python -m scripts.shap_padding_sensitivity \
   --out outputs/shap_padding_sensitivity
 ```
 
+### Feature, sequence-model, and prevalence analyses
+
+After running the ten-seed nested workflow on an authorised participant-level
+dataset, the following commands assess development-set variance inflation
+factors, illustrate predictive values under hypothetical prevalence scenarios,
+evaluate sequence baselines with development-selected early stopping, and
+summarise SHAP rank stability across the ten final nested ensembles:
+
+```bash
+python -m scripts.vif_prevalence_analysis --repository . \
+  --data /private_data/preprocessed_data.csv \
+  --reference outputs/repeated_nested/seed_42 \
+  --out outputs/vif_prevalence
+
+python -m scripts.sequence_early_stopping --repository . \
+  --data /private_data/preprocessed_data.csv \
+  --reference outputs/repeated_nested/seed_42 \
+  --out outputs/sequence_early_stopping
+
+python -m scripts.shap_repeated_splits --repository . \
+  --data /private_data/preprocessed_data.csv \
+  --archive outputs/repeated_nested \
+  --out outputs/shap_repeated
+```
+
+These commands use local model-development outputs and do not distribute the
+participant-level recordings or predictions. The hypothetical prevalence
+calculations are conditional on the assumptions documented in the accompanying
+manuscript and are not external clinical validation. The sequence-model
+experiment is an additional analysis, separate from the earlier fixed-duration
+comparison. SHAP stability is computed for the repeated nested ensembles and is
+distinct from the original fixed-split explanation figure.
+
 ## Generated outputs and data handling
 
 Scripts write analysis-specific results to the selected output directory. Some
