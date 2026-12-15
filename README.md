@@ -36,6 +36,7 @@ scripts/
   drug_category_metrics.py               # Metrics from an author-supplied category map
   shap_padding_sensitivity.py            # Controlled median-padding sensitivity analysis
   sequence_convergence.py                 # Development-only 1D learning curves
+  sequence_fixed80.py                     # Evaluate the final epoch of three sequence models
   plot_sequence_convergence.py            # Aggregate curve plotting
 data/
   synthetic_plr.csv                     # Simulated example only; no participant data
@@ -190,6 +191,24 @@ python -m scripts.shap_padding_sensitivity \
   --weights outputs/main_nested/nested_weights.csv \
   --out outputs/shap_padding_sensitivity
 ```
+
+### Fixed-duration sequence models
+
+Run the three sequence baselines from the repository root:
+
+```bash
+python -m scripts.sequence_fixed80 --data data/synthetic_plr.csv --out outputs/fixed80_demo
+```
+
+For study data, substitute a locally authorized preprocessed CSV in the same
+row order as the nested analysis. Optionally add
+`--reference outputs/main_nested/test_predictions.csv` to check the test row
+keys and labels against the seed-42 nested split. The script fits per-time-point
+normalization on the development partition, resets the random seed to 42
+for each architecture and evaluates only the epoch-80 checkpoint. Accuracy
+and F1 use a 0.5 cutoff. The output `fixed80_metrics.csv` contains aggregate
+metrics only. Results on synthetic inputs test execution, not performance.
+Numerical results may vary with hardware and software versions.
 
 ### Feature, sequence-model, and prevalence analyses
 
